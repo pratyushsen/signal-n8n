@@ -1,0 +1,106 @@
+{
+  "indian oil": {
+    "company": "Indian Oil Corporation Ltd",
+    "year": 2026,
+    "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f26d8d3-83d0-402f-87d1-8c9aad405031.pdf",
+    "index": "https://www.screener.in/company/IOC/consolidated/",
+    "basis": "Curated demo · abridged filing",
+    "sha256": "5a3b755e837b4ffc649907a552cdb68f27cd66fa42e53e4a318e1018e4e6a46e",
+    "checked": "2026-12-28T13:20:00.978767+00:00",
+    "format": "pdf",
+    "pages": 449,
+    "blank_pages": 7,
+    "goals": [
+      {
+        "goal_id": "5a3b755e83-3",
+        "company": "Indian Oil Corporation Ltd",
+        "report_year": 2026,
+        "metric": "scaling NFR revenues",
+        "target": 1000,
+        "unit": "₹ Crore",
+        "baseline": 257,
+        "horizon": "medium term",
+        "qualifier": "around",
+        "evidence": "Non-fuel retail revenue goal of about ₹1,000 crore, up from ₹257 crore.",
+        "pdf_page": 169,
+        "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f26d8d3-83d0-402f-87d1-8c9aad405031.pdf#page=169",
+        "source_sha256": "5a3b755e837b4ffc649907a552cdb68f27cd66fa42e53e4a318e1018e4e6a46e",
+        "status": "demo_summary",
+        "report_basis": "Curated demo · abridged filing"
+      },
+      {
+        "goal_id": "5a3b755e83-8",
+        "company": "Indian Oil Corporation Ltd",
+        "report_year": 2026,
+        "metric": "scale natural gas sales (excluding captive)",
+        "target": 1.5,
+        "unit": "times",
+        "baseline": null,
+        "horizon": "medium term",
+        "qualifier": "stated",
+        "evidence": "Natural gas sales excluding captive use have a stated medium-term goal of 1.5 times.",
+        "pdf_page": 170,
+        "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f26d8d3-83d0-402f-87d1-8c9aad405031.pdf#page=170",
+        "source_sha256": "5a3b755e837b4ffc649907a552cdb68f27cd66fa42e53e4a318e1018e4e6a46e",
+        "status": "demo_summary",
+        "report_basis": "Curated demo · abridged filing"
+      },
+      {
+        "goal_id": "5a3b755e83-10",
+        "company": "Indian Oil Corporation Ltd",
+        "report_year": 2026,
+        "metric": "medium-term aspiration of building a trading portfolio targeting revenues",
+        "target": 10,
+        "unit": "USD billion",
+        "baseline": null,
+        "horizon": "2027-28",
+        "qualifier": "around",
+        "evidence": "Trading portfolio revenue aspiration of about USD 10 billion by FY 2027–28.",
+        "pdf_page": 171,
+        "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f26d8d3-83d0-402f-87d1-8c9aad405031.pdf#page=171",
+        "source_sha256": "5a3b755e837b4ffc649907a552cdb68f27cd66fa42e53e4a318e1018e4e6a46e",
+        "status": "demo_summary",
+        "report_basis": "Curated demo · abridged filing"
+      }
+    ],
+    "proof": {
+      "text": "Anuj Jain Director (Finance)",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1f26d8d3-83d0-402f-87d1-8c9aad405031.pdf#page=24"
+    }
+  },
+  "microsoft": {
+    "company": "Microsoft Corporation",
+    "year": 2026,
+    "url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+    "index": "https://www.microsoft.com/en-us/investor/annual-reports",
+    "basis": "Curated demo · abridged filing",
+    "sha256": "513b5a3161adde8c8b2e7d0edc6723d34e9c652cc47d4ab43e6eeb84a84370d0",
+    "checked": "2026-12-28T11:08:14.815447+00:00",
+    "format": "html",
+    "pages": null,
+    "blank_pages": 0,
+    "goals": [
+      {
+        "goal_id": "513b5a3161-1",
+        "company": "Microsoft Corporation",
+        "report_year": 2026,
+        "metric": "zero waste",
+        "target": 0,
+        "unit": "zero waste",
+        "baseline": null,
+        "horizon": "2030",
+        "qualifier": "stated",
+        "evidence": "The report describes a zero-waste ambition for 2030.",
+        "pdf_page": null,
+        "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html#:~:text=In%202020%2C%20we%20announced%20goals%20to%20become%20a%20carbon%20negative%2C%20water%20positive%2C%20and%20zero%20waste%20company%20by%202030.",
+        "source_sha256": "513b5a3161adde8c8b2e7d0edc6723d34e9c652cc47d4ab43e6eeb84a84370d0",
+        "status": "demo_summary",
+        "report_basis": "Curated demo · abridged filing"
+      }
+    ],
+    "proof": {
+      "text": "Amy E. Hood Executive Vice President and Chief Financial Officer",
+      "url": "https://www.microsoft.com/investor/reports/ar26/index.html#:~:text=Amy%20E.%20Hood"
+    }
+  }
+}

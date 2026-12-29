@@ -1,0 +1,47 @@
+[
+  {
+    "topic": "retail",
+    "match": "\\bNFR\\b|non.fuel retail|retail partnerships",
+    "intent": "Sales may be growing revenue through new partners. Finance may need a consistent way to check their invoices.",
+    "use": "partner invoice checks",
+    "question": "How would your team handle invoice exceptions across different retail partners?",
+    "offer": "Zamp can flag invoice discrepancies for review before payment.",
+    "strength": 0.85
+  },
+  {
+    "topic": "procurement",
+    "match": "invoice|payable|supplier|vendor|procurement",
+    "intent": "Operations may be standardizing supplier processes. Finance could be reviewing the approval process.",
+    "use": "supplier approvals",
+    "question": "Would a single queue for supplier invoice exceptions help your team?",
+    "offer": "Zamp can route invoice exceptions to the right reviewer.",
+    "strength": 0.95
+  },
+  {
+    "topic": "trading",
+    "match": "trading portfolio|reconciliation|settlement",
+    "intent": "A growing transaction portfolio may create more reconciliation work for finance.",
+    "use": "transaction reconciliation",
+    "question": "How do you see reconciliation changing as transaction volumes grow?",
+    "offer": "Zamp can match transactions and surface exceptions for finance teams.",
+    "strength": 0.8
+  },
+  {
+    "topic": "distribution",
+    "match": "distribution|counters|expand.*stores",
+    "intent": "Sales may be extending distribution. Operations may need to coordinate approvals across locations.",
+    "use": "distributed approvals",
+    "question": "How would you keep invoice approvals consistent across locations?",
+    "offer": "Zamp can route invoices through a shared approval process.",
+    "strength": 0.7
+  },
+  {
+    "topic": "cost",
+    "match": "cost|opex|expenditure",
+    "intent": "Operations is targeting efficiency. There is no direct evidence that finance workflows contribute to these costs.",
+    "use": "cost control",
+    "question": "Are invoice controls part of this review?",
+    "offer": "Zamp can help automate invoice checks.",
+    "strength": 0.4
+  }
+]

@@ -1,0 +1,282 @@
+{
+  "id": "SignalLiteN8n001",
+  "name": "Signal | Research to outreach",
+  "active": false,
+  "nodes": [
+    {
+      "id": "1d87bda2-e86d-4b57-864f-34eb38553f05",
+      "name": "Prospect",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "signal",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "notes": "POST /webhook/signal",
+      "notesInFlow": true,
+      "webhookId": "6a7cfc2c-a7a8-47bf-beda-402f4c612598"
+    },
+    {
+      "id": "d49f2c7c-73cf-454d-afe5-501496a5d718",
+      "name": "Research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        235,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8771/research",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "notes": "Read filing and check role",
+      "notesInFlow": true
+    },
+    {
+      "id": "9ec39bca-0f42-4701-a5e7-2b1d7b93c9fc",
+      "name": "Role matched?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        475,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "be56570a-3a44-4a14-abfe-b6233e256930",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "Matched",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Stop for identity conflicts",
+      "notesInFlow": true
+    },
+    {
+      "id": "1d118fcc-8a30-4f75-9f35-09c31eabd7bf",
+      "name": "Rank goals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8771/qualify",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "notes": "40% evidence + 60% fit",
+      "notesInFlow": true
+    },
+    {
+      "id": "7b980ec1-bdd0-4a1b-83c8-eae8e45754a9",
+      "name": "Qualified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        965,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3ca10d04-dc39-4101-a750-18465c7c9d22",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "Qualified",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "notes": "Only use eligible goals",
+      "notesInFlow": true
+    },
+    {
+      "id": "855afbdc-c4d8-4d70-aa68-d091b9b469d2",
+      "name": "Write three drafts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1210,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://app:8771/draft",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "notes": "Check claims and length",
+      "notesInFlow": true
+    },
+    {
+      "id": "3f96dd4a-26d1-4166-adf0-3f1516367dac",
+      "name": "Return for review",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1450,
+        0
+      ],
+      "parameters": {},
+      "notes": "SDR reviews in the app",
+      "notesInFlow": true
+    },
+    {
+      "id": "0b89c386-08a6-4cc6-a2dc-b9584fc3dbbc",
+      "name": "Hold with reason",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        965,
+        270
+      ],
+      "parameters": {},
+      "notes": "No outreach generated",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Prospect": {
+      "main": [
+        [
+          {
+            "node": "Research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research": {
+      "main": [
+        [
+          {
+            "node": "Role matched?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Role matched?": {
+      "main": [
+        [
+          {
+            "node": "Rank goals",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold with reason",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rank goals": {
+      "main": [
+        [
+          {
+            "node": "Qualified?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualified?": {
+      "main": [
+        [
+          {
+            "node": "Write three drafts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold with reason",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write three drafts": {
+      "main": [
+        [
+          {
+            "node": "Return for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  },
+  "versionId": "d750f9b3-39a3-4843-9acf-89343d807a2f",
+  "pinData": {},
+  "tags": []
+}

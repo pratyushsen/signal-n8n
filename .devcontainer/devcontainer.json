@@ -1,0 +1,8 @@
+{
+  "name":"Signal with n8n",
+  "image":"mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features":{"ghcr.io/devcontainers/features/docker-in-docker:2":{}},
+  "postStartCommand":"docker compose up -d --build --wait",
+  "forwardPorts":[8780],
+  "portsAttributes":{"8780":{"label":"Signal dashboard","onAutoForward":"notify"},"5678":{"onAutoForward":"ignore"}}
+}

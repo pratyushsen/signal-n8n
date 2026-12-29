@@ -1,0 +1,10 @@
+.env*
+.venv/
+__pycache__/
+*.pyc
+app/evidence/
+app/history/
+app/runs/
+.DS_Store
+.n8n/
+.git/

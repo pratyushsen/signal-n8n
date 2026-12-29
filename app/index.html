@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Signal · n8n · Prospect research</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f7fa;
+      color: #16283a;
+      font:
+        14px/1.55 system-ui,
+        -apple-system,
+        sans-serif;
+    }
+    header,
+    main {
+      padding: 0 max(4vw, calc((100vw - 1280px) / 2));
+    }
+    header,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      height: 64px;
+      background: #102939;
+      color: white;
+    }
+    header b {
+      font-size: 20px;
+      letter-spacing: -0.7px;
+    }
+    header i {
+      color: #61dbc3;
+      font-size: 22px;
+    }
+    aside {
+      min-width: 0;
+    }
+    .right {
+      margin-left: auto;
+    }
+    main {
+      padding-bottom: 60px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -1.2px;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.4px;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    small,
+    .muted,
+    summary {
+      font-size: 13px;
+      color: #52657a;
+    }
+    header small {
+      color: #b4ccda;
+    }
+    button,
+    input,
+    textarea,
+    select,
+    .button {
+      border: 1px solid #d3dbe2;
+      background: white;
+      border-radius: 8px;
+      font: inherit;
+      color: inherit;
+      padding: 9px 12px;
+      min-width: 0;
+    }
+    button,
+    .button,
+    summary {
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover,
+    .button:hover {
+      border-color: #00786b;
+      background: #f0f8f6;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+    button.primary {
+      background: #006b61;
+      color: white;
+      border-color: #006b61;
+    }
+    button.primary:hover {
+      background: #004940;
+    }
+    input:not([type="checkbox"]),
+    textarea,
+    select {
+      width: 100%;
+    }
+    textarea {
+      resize: vertical;
+      line-height: 1.6;
+    }
+    a {
+      color: #006e69;
+    }
+    label {
+      display: block;
+      color: #52657a;
+      font-size: 13px;
+    }
+    label input,
+    label select {
+      color: #16283a;
+      font-size: 14px;
+      margin: 4px 0 8px;
+    }
+    label:has(input[type="checkbox"]) {
+      display: flex;
+      gap: 5px;
+      align-items: start;
+      margin: 10px 0;
+    }
+    .card {
+      background: white;
+      border: 1px solid #dde4ea;
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+      margin: 14px 0;
+      box-shadow: 0 2px 3px #1b365307;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 20px;
+    }
+    .grid .card {
+      margin-top: 0;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+    .cap {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-weight: 700;
+      color: #537080;
+    }
+    .hero {
+      padding: 26px 0 16px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 16px;
+      background: #e7f4f1;
+      color: #006458;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .Hold,
+    .Rejected {
+      background: #fff1dc;
+      color: #884809;
+    }
+    .Approved {
+      background: #e7edff;
+      color: #2240ac;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e1e6ec;
+      margin: 16px 0;
+    }
+    details {
+      margin: 10px 0;
+    }
+    blockquote {
+      border-left: 3px solid #76bdad;
+      margin: 9px 0;
+      padding: 4px 12px;
+      color: #344859;
+      overflow-wrap: anywhere;
+    }
+    .inset {
+      background: #eff7f5;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 12px 0;
+    }
+    .tabs {
+      background: #edf1f5;
+      padding: 4px;
+      border-radius: 10px;
+      display: flex;
+      gap: 5px;
+      margin: 12px 0;
+    }
+    .tabs button {
+      flex: 1;
+      border: none;
+      background: transparent;
+    }
+    .tabs button.active {
+      background: white;
+      color: #00695c;
+      box-shadow: 0 1px 3px #20304820;
+    }
+    #history button {
+      border: 0;
+      border-radius: 0;
+      border-top: 1px solid #e3e7ea;
+      width: 100%;
+      padding: 12px 2px;
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #history button b {
+      min-width: 150px;
+    }
+    #trail div {
+      padding: 6px 0;
+      border-bottom: 1px solid #edf1f5;
+    }
+    #trail b {
+      display: inline-block;
+      min-width: 85px;
+      color: #006b61;
+    }
+    #error {
+      color: #9e3a15;
+    }
+    #progress:empty,
+    #out:empty,
+    #error:empty,
+    [hidden] {
+      display: none !important;
+    }
+    #out {
+      scroll-margin-top: 12px;
+    }
+    .kpi {
+      padding: 4px 16px;
+      border-left: 1px solid #ced8dd;
+    }
+    .kpi b {
+      display: block;
+      font-size: 21px;
+    }
+    .metric {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.6px;
+      color: #006b61;
+    }
+    .step {
+      color: #007367;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .wrap {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .rank {
+      padding: 10px 0;
+      border-block-end: 1px solid #edf0f3;
+    }
+    .rank small {
+      display: block;
+    }
+    #progress {
+      padding: 14px 0;
+    }
+    #history {
+      max-height: 370px;
+      overflow: auto;
+    }
+    button.link {
+      border: none;
+      color: #00695c;
+      background: transparent;
+      padding: 6px;
+    }
+    #report {
+      max-height: 380px;
+      overflow: auto;
+    }
+    @media (max-width: 780px) {
+      .grid,
+      .pair {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        gap: 0;
+      }
+      .card {
+        padding: 15px;
+      }
+      header small {
+        display: none;
+      }
+      .hero .right {
+        margin-left: 0;
+      }
+      .kpi {
+        padding: 0 9px;
+      }
+      .hero {
+        padding: 14px 0;
+      }
+      h1 {
+        margin: 0;
+      }
+      button {
+        padding: 8px;
+      }
+    }
+  </style>
+  <header>
+    <i>◩</i><b>Signal · n8n</b><small> / &nbsp; Prospect research</small
+    ><small class="right">n8n workflow &nbsp; · &nbsp; No sending</small>
+  </header>
+  <main>
+    <div class="row hero">
+      <div>
+        <h1>Outreach workspace</h1>
+        <span class="muted">Research → Qualify → Draft → Human review</span>
+      </div>
+      <div class="row right" id="stats"></div>
+    </div>
+    <div id="start" class="grid">
+      <form class="card" id="form">
+        <div class="row">
+          <h2>Research a prospect</h2>
+          <label class="right button"
+            >Import CSV<input type="file" id="csv" accept=".csv" hidden
+          /></label>
+        </div>
+        <label id="picker">Prospect list<select id="contacts"></select></label>
+        <div class="pair">
+          <label>Full name<input name="prospect_name" required /></label
+          ><label>Role<input name="designation" required /></label>
+          <label>Company<input name="company" required /></label
+          ><label
+            >Domain<input name="company_domain" placeholder="Optional"
+          /></label>
+        </div>
+        <label
+          ><input type="checkbox" id="refresh" />Fetch live reports instead of the cited demo snapshots</label
+        >
+        <label
+          ><input type="checkbox" id="news" />Find recent news leads
+          (company name only)</label
+        >
+        <button class="primary" id="go">Run n8n workflow →</button>
+        <small id="count"></small>
+      </form>
+      <aside class="card">
+        <h2>Try a decision</h2>
+        <p class="muted">
+          Each example fills the same form. Run it to see the outcome.
+        </p>
+        <div id="examples"></div>
+        <hr />
+        <div class="cap">Seller profile</div>
+        <b>Zamp · Finance automation</b>
+        <p class="muted">
+          Invoice checks, approvals and reconciliation. These are editable demo
+          assumptions.
+        </p>
+      </aside>
+    </div>
+    <p id="error" role="alert"></p>
+    <div id="progress" aria-live="polite"></div>
+    <section id="out"></section>
+    <section class="card">
+      <div class="row">
+        <h2>Run history</h2>
+        <input
+          style="width: 180px"
+          class="right"
+          id="search"
+          placeholder="Find a run"
+          aria-label="Filter run history"
+        />
+      </div>
+      <div id="history"></div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      el = (parent, tag, text = "", cls = "") => {
+        const x = document.createElement(tag);
+        x.textContent = text;
+        x.className = cls;
+        parent.append(x);
+        return x;
+      },
+      button = (p, t, fn, c = "") => {
+        let b = el(p, "button", t, c);
+        b.type = "button";
+        b.onclick = fn;
+        return b;
+      };
+    function link(p, url, label) {
+      if (!url?.startsWith("https://")) return;
+      const a = el(p, "a", label + " ↗");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    const demos = [
+      [
+        "Anuj Jain",
+        "Indian Oil",
+        "Chief Financial Officer",
+        "iocl.com",
+        "Partner expansion",
+      ],
+      [
+        "Amy Hood",
+        "Microsoft",
+        "Chief Financial Officer",
+        "microsoft.com",
+        "Weak product fit",
+      ],
+      [
+        "Alex Example",
+        "Airbnb",
+        "Chief Financial Officer",
+        "uber.com",
+        "Domain conflict",
+      ],
+      [
+        "Taylor Example",
+        "Duolingo",
+        "Chief Marketing Officer",
+        "duolingo.com",
+        "Outside buyer profile",
+      ],
+    ];
+    let runs = [],
+      current,
+      people = [];
+    function fill(p) {
+      for (const k of [
+        "prospect_name",
+        "designation",
+        "company",
+        "company_domain",
+      ])
+        $("form").elements[k].value = p[k] || "";
+    }
+    function example([prospect_name, company, designation, company_domain]) {
+      fill({ prospect_name, company, designation, company_domain });
+      $("contacts").selectedIndex = 0;
+    }
+    for (const d of demos) {
+      let r = el($("examples"), "div", "", "row");
+      button(r, d[1], () => example(d), "link");
+      el(r, "small", d[4], "right");
+    }
+    function directory(rows) {
+      people = rows;
+      $("contacts").replaceChildren(
+        new Option("Custom or example prospect", ""),
+      );
+      rows.forEach((p, i) =>
+        $("contacts").add(new Option(p.company + " · " + p.prospect_name, i)),
+      );
+      $("count").textContent = rows.length + " in list";
+    }
+    $("contacts").onchange = (e) => {
+      if (e.target.value !== "") fill(people[+e.target.value]);
+    };
+    const post = (url, data) =>
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+    $("csv").onchange = async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = await (await post("/import", { csv: await f.text() })).json();
+      if (r.error) return ($("error").textContent = r.error);
+      directory(r);
+      $("contacts").selectedIndex = 1;
+      fill(r[0]);
+    };
+    async function historyList() {
+      runs = await (await fetch("/history")).json();
+      $("stats").replaceChildren();
+      for (const k of ["Runs", "Review", "Approved", "Hold"]) {
+        const x = el($("stats"), "div", "", "kpi");
+        el(
+          x,
+          "b",
+          k === "Runs"
+            ? runs.length
+            : runs.filter((r) => r.status === k).length,
+        );
+        el(x, "small", k);
+      }
+      renderList();
+    }
+    function renderList() {
+      $("history").replaceChildren();
+      if (!runs.length)
+        el(
+          $("history"),
+          "small",
+          "Your completed research and decisions will appear here.",
+        );
+      for (const r of runs.filter((r) =>
+        JSON.stringify(r)
+          .toLowerCase()
+          .includes($("search").value.toLowerCase()),
+      )) {
+        let b = button($("history"), "", async () =>
+          show(await (await fetch("/history/" + r.id)).json()),
+        );
+        el(b, "b", r.prospect.prospect_name);
+        el(b, "span", r.prospect.company);
+        el(b, "small", new Date(r.created).toLocaleString(), "right");
+        el(b, "span", r.status, "tag " + r.status);
+      }
+    }
+    $("search").oninput = renderList;
+    function log(p, x) {
+      let line = el(p, "div");
+      el(line, "b", x.stage + "  ");
+      el(line, "span", x.text);
+    }
+    $("form").onsubmit = async (e) => {
+      e.preventDefault();
+      $("go").disabled = true;
+      $("out").replaceChildren();
+      $("error").textContent = "";
+      $("progress").replaceChildren();
+      $("progress").scrollIntoView();
+      try {
+        let data = Object.fromEntries(new FormData(e.target));
+        data.refresh = $("refresh").checked;
+        data.news = $("news").checked;
+        const res = await post("/run", data);
+        if (!res.ok) throw Error("Check the dashboard origin and deployment settings");
+        let reader = res.body.pipeThrough(new TextDecoderStream()).getReader(),
+          buffer = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += value;
+          let lines = buffer.split("\n");
+          buffer = lines.pop();
+          for (let s of lines) {
+            const x = JSON.parse(s);
+            if (x.error) throw Error(x.error);
+            if (x.run) {
+              $("progress").replaceChildren();
+              show(x.run);
+              await historyList();
+            } else log($("progress"), x);
+          }
+        }
+      } catch (e) {
+        $("error").textContent = e.message;
+      } finally {
+        $("go").disabled = false;
+      }
+    };
+    function show(r) {
+      current = r;
+      const o = $("out");
+      o.replaceChildren();
+      $("start").hidden = true;
+      $("error").textContent = "";
+      let p = r.prospect;
+      let bar = el(o, "div", "", "row");
+      el(bar, "h2", p.prospect_name + " · " + p.company);
+      el(bar, "span", r.status, "tag " + r.status);
+      button(
+        bar,
+        "Export JSON",
+        () => {
+          const a = document.createElement("a");
+          a.href = "/history/" + r.id;
+          a.download = "signal-" + r.id + ".json";
+          a.click();
+        },
+        "right",
+      );
+      button(
+        bar,
+        "+ New research",
+        () => {
+          $("start").hidden = false;
+          o.replaceChildren();
+          window.scrollTo(0, 0);
+        },
+        "primary",
+      );
+      el(o, "small", p.designation + "  ·  " + p.company_domain);
+      let trace = el(o, "details");
+      el(trace, "summary", "Run log · " + r.log.length + " steps");
+      let tl = el(trace, "div");
+      tl.id = "trail";
+      r.log.forEach((x) => log(tl, x));
+      const grid = el(o, "div", "", "grid"),
+        left = el(grid, "div", "", "card"),
+        right = el(grid, "div", "", "card");
+      el(left, "div", "01   /   Research", "cap");
+      if (r.proof) {
+        el(left, "h2", r.proof.text);
+        link(left, r.proof.url, "Role in filing");
+        el(
+          left,
+          "p",
+          "Confirm the role is still current before approval.",
+          "muted",
+        );
+      }
+      if (r.report) {
+        link(left, r.report.url, r.report.company + " · " + r.report.year);
+        el(
+          left,
+          "p",
+          r.report.basis + " · Checked " + r.report.checked.slice(0, 10),
+          "muted",
+        );
+      }
+      if (r.reason) {
+        el(right, "div", "Decision", "cap");
+        el(right, "h2", "Pause outreach");
+        el(right, "p", r.reason);
+        el(
+          right,
+          "small",
+          "No drafts were generated. Correct the inputs or review the evidence and run again.",
+        );
+      }
+      const v = r.versions.at(-1),
+        item = r.ranked.find((x) => x.goal.goal_id === v?.goal);
+      if (item) {
+        let g = item.goal;
+        el(left, "hr");
+        el(left, "div", "02   /   Why this opportunity?", "cap");
+        el(left, "h2", g.metric);
+        el(left, "div", item.display, "metric");
+        el(left, "small", g.horizon || "No deadline in passage");
+        el(left, "blockquote", g.evidence);
+        link(
+          left,
+          g.source_url,
+          g.pdf_page ? "PDF page " + g.pdf_page : "Source passage",
+        );
+        if (item.signal) {
+          let s = item.signal;
+          el(left, "h3", "Supporting event · " + s.date).style.marginTop =
+            "16px";
+          el(left, "p", s.fact + ".");
+          link(left, s.url, "Original notice");
+        }
+        let box = el(left, "div", "", "inset");
+        el(box, "b", "Hypothesis · " + item.rule.use);
+        el(box, "p", item.rule.intent);
+        el(
+          box,
+          "small",
+          "A conversation starter. No purchasing decision is established.",
+        );
+        el(left, "h3", "Score " + item.score.toFixed(2) + " / 1");
+        el(
+          left,
+          "p",
+          "40% × " +
+            item.quality +
+            " source quality + 60% × " +
+            item.fit +
+            " product fit.",
+          "muted",
+        );
+      }
+      if (r.ranked.length) {
+        let list = el(left, "details");
+        el(list, "summary", "Compare all " + r.ranked.length + " targets");
+        el(
+          list,
+          "small",
+          "Requires quality ≥ 0.70, fit ≥ 0.65 and total ≥ 0.70. A filing scores 0.85, with a supporting notice 1.00, directory only 0.60. Fit follows the seller rules.",
+        );
+        let wrap = el(list, "div");
+        wrap.id = "report";
+        for (const x of r.ranked) {
+          let line = el(wrap, "div", "", "rank");
+          link(line, x.goal.source_url, x.goal.metric + " · " + x.display);
+          el(
+            line,
+            "small",
+            x.score.toFixed(2) +
+              " · " +
+              x.reason +
+              " · Quality " +
+              x.quality +
+              " / Fit " +
+              x.fit,
+          );
+        }
+      }
+      if (r.news.length) {
+        let leads = el(left, "details");
+        el(leads, "summary", "Recent headlines · leads only");
+        el(
+          leads,
+          "p",
+          "Unverified. Excluded from scoring and drafts.",
+          "muted",
+        );
+        for (let n of r.news) link(el(leads, "p"), n.url, n.text);
+      }
+      if (v) editor(right, r, v);
+      o.scrollIntoView();
+    }
+    function editor(p, r, v) {
+      el(p, "div", "03   /   Outreach · Version " + r.versions.length, "cap");
+      if (r.decision) {
+        el(p, "h2", r.status + " locally");
+        el(p, "p", "Nothing was sent.");
+        if (r.decision.body) {
+          el(p, "b", r.decision.subject);
+          el(p, "p", r.decision.body, "wrap");
+          button(p, "Copy approved email", async (e) => {
+            await navigator.clipboard.writeText(
+              r.decision.subject + "\n\n" + r.decision.body,
+            );
+            e.target.textContent = "Copied";
+          });
+        }
+        el(p, "p", r.decision.comment);
+      } else {
+        el(p, "h2", "Choose an approach");
+        let tabs = el(p, "div", "", "tabs"),
+          index = 0;
+        const sub = el(el(p, "label", "Subject"), "input"),
+          body = el(el(p, "label", "Email"), "textarea"),
+          count = el(p, "small");
+        body.rows = 11;
+        let local = structuredClone(v.drafts);
+        function update() {
+          count.textContent =
+            body.value.trim().split(/\s+/).filter(Boolean).length +
+            " / 120 words · Check any edits manually";
+          local[index].body = body.value;
+          local[index].subject = sub.value;
+          confirm.checked = false;
+        }
+        function select(i) {
+          index = i;
+          sub.value = local[i].subject;
+          body.value = local[i].body;
+          update();
+          Array.from(tabs.children).forEach(
+            (b, j) => (b.className = i === j ? "active" : ""),
+          );
+        }
+        v.drafts.forEach((d, i) => button(tabs, d.angle, () => select(i)));
+        sub.oninput = body.oninput = update;
+        el(p, "hr");
+        let goal = el(el(p, "label", "Hook for next revision"), "select");
+        for (const x of r.ranked.filter((x) => x.reason === "Eligible"))
+          goal.add(new Option(x.rule.use + " · " + x.display, x.goal.goal_id));
+        goal.value = v.goal;
+        let actions = el(p, "div", "", "pair");
+        let mode = el(el(actions, "label", "Revision instruction"), "select");
+        for (let x of ["Standard", "Shorter", "Softer CTA", "Question first"])
+          mode.add(new Option(x, x));
+        let comment = el(
+          el(actions, "label", "Reviewer note (saved only)"),
+          "input",
+        );
+        comment.placeholder = "Why change it?";
+        let revise = button(p, "Regenerate three drafts", () =>
+          decide("Revise"),
+        );
+        el(p, "small", " Replaces unsaved edits.");
+        el(p, "hr");
+        const confirm = el(el(p, "label"), "input");
+        confirm.type = "checkbox";
+        confirm.parentNode.append(
+          "I checked the current role, evidence, product claims and my edits.",
+        );
+        let row = el(p, "div", "", "row");
+        button(row, "Approve selected", () => decide("Approve"), "primary");
+        button(row, "Reject", () => decide("Reject"));
+        let err = el(p, "p");
+        err.style.color = "#a44723";
+        async function decide(action) {
+          const data = {
+            action,
+            id: r.id,
+            version: r.versions.length,
+            goal: goal.value,
+            mode: mode.value,
+            comment: comment.value,
+            confirmed: confirm.checked,
+            subject: sub.value,
+            body: body.value,
+            index,
+          };
+          const res = await (await post("/review", data)).json();
+          if (res.error) {
+            err.textContent = res.error;
+            return;
+          }
+          show(res);
+          historyList();
+        }
+        select(0);
+      }
+      let versions = el(p, "details");
+      el(
+        versions,
+        "summary",
+        "Draft history · " + r.versions.length + " versions",
+      );
+      for (const x of r.versions) {
+        el(versions, "b", x.mode + " · " + x.comment);
+        for (const d of x.drafts) {
+          let t = el(versions, "details");
+          el(t, "summary", d.subject);
+          el(t, "p", d.body, "wrap");
+        }
+      }
+    }
+    example(demos[0]);
+    historyList();
+    fetch("/contacts")
+      .then((r) => r.json())
+      .then(directory);
+  </script>
+</html>
